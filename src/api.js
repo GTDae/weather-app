@@ -32,9 +32,12 @@ export async function fetchWeather(location, fetchFn = fetch) {
   // This service answers 400, with plain text and not JSON, for a place it cannot find.
   if (response.status === 400) throw new Error(`No place called "${place}" was found.`);
   if (response.status === 429) {
-    throw new Error("The free daily limit for weather lookups has been reached. Try again tomorrow.");
+    throw new Error(
+      "The free daily limit for weather lookups has been reached. Try again tomorrow.",
+    );
   }
-  if (!response.ok) throw new Error(`The weather service answered with an error (${response.status}).`);
+  if (!response.ok)
+    throw new Error(`The weather service answered with an error (${response.status}).`);
 
   return response.json();
 }

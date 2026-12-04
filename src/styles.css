@@ -1,0 +1,202 @@
+/* GTHD colours. No Flare Amber. */
+:root {
+  --ink: #060a0c;
+  --panel: #0d1517;
+  --line: #1d2b2f;
+  --text: #d7e3e0;
+  --muted: #8aa39d;
+  --green: #3dff8f;
+  --red: #ff6b6b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  background: var(--ink);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+h1 {
+  color: var(--green);
+}
+
+a {
+  color: var(--green);
+}
+
+.muted,
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input,
+button {
+  padding: 0.55rem 0.8rem;
+  border-radius: 4px;
+  font: inherit;
+  color: inherit;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+button {
+  background: none;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.units {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.units [aria-pressed="true"] {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* The loading component: three dots that pulse one after another. */
+.status.loading::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.5em;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status.loading::after {
+    animation: none;
+  }
+}
+
+.result {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* While a new place is loading, the old result fades back. */
+.result[aria-busy="true"] {
+  opacity: 0.4;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.temp {
+  color: var(--green);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h3 {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.75rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.date {
+  font-weight: 700;
+}

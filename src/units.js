@@ -19,5 +19,7 @@ export function formatDay(isoDate) {
     day: "numeric",
     month: "short",
     timeZone: "UTC",
-  }).format(date).replace(",", "");
+  })
+    .format(date)
+    .replace(",", "");
 }
