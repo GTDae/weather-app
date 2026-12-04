@@ -1,4 +1,5 @@
 import { fetchWeather } from "./api.js";
+import { processWeather } from "./process.js";
 
-// Step one of the brief: hit the API and just log what comes back.
-fetchWeather("Cape Town").then(console.log).catch(console.error);
+// Step two: cut the answer down to what the app needs, and log that.
+fetchWeather("Cape Town").then(processWeather).then(console.log).catch(console.error);
