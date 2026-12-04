@@ -2,6 +2,8 @@
 
 The Weather App project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-weather-app), JavaScript course. Type a place, get the current weather and five days, in Celsius or Fahrenheit.
 
+![The weather app showing Cape Town's weather and a five day forecast](docs/screenshot.jpg)
+
 **Live:** https://gtdae.github.io/weather-app/
 
 Weather data from [Visual Crossing](https://www.visualcrossing.com/). The brief names this service because it needs no sign-up and no API key for light use, so there is no key in this repository.
