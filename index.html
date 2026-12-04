@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0"><script type=module src=index.mjs></script><link rel=stylesheet href=index.css><title>Weather</title></head><body>
+    <main>
+      <h1>Weather</h1>
+
+      <form id=search class=search>
+        <label for=location>Place</label>
+        <div class=row>
+          <input type=text id=location name=location placeholder="Cape Town" autocomplete=off required>
+          <button type=submit>Get weather</button>
+        </div>
+      </form>
+
+      <div class=units role=group aria-label="Temperature unit">
+        <button type=button data-unit=C aria-pressed=true>°C</button>
+        <button type=button data-unit=F aria-pressed=false>°F</button>
+      </div>
+
+      <p id=status class=status role=status></p>
+
+      <section id=result class=result hidden>
+        <div class=now>
+          <img id=now-icon class=icon alt width=96 height=96>
+          <div>
+            <h2 id=place></h2>
+            <p id=now-temp class=temp></p>
+            <p id=now-conditions></p>
+            <p id=now-details class=muted></p>
+          </div>
+        </div>
+        <h3>Five days</h3>
+        <ol id=days class=days></ol>
+      </section>
+
+      <footer>
+        Weather data from <a href=https://www.visualcrossing.com/>Visual Crossing</a>.
+      </footer>
+    </main>
+  
+
+</body></html>
