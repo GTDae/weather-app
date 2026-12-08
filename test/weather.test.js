@@ -44,9 +44,18 @@ test("an empty place is refused without making a request", async () => {
 });
 
 test("each kind of failure becomes a message a person can read", async () => {
-  await assert.rejects(fetchWeather("Zzzz", async () => answer(400)), /No place called "Zzzz"/);
-  await assert.rejects(fetchWeather("Paarl", async () => answer(429)), /daily limit/);
-  await assert.rejects(fetchWeather("Paarl", async () => answer(500)), /error \(500\)/);
+  await assert.rejects(
+    fetchWeather("Zzzz", async () => answer(400)),
+    /No place called "Zzzz"/,
+  );
+  await assert.rejects(
+    fetchWeather("Paarl", async () => answer(429)),
+    /daily limit/,
+  );
+  await assert.rejects(
+    fetchWeather("Paarl", async () => answer(500)),
+    /error \(500\)/,
+  );
   const offline = async () => {
     throw new TypeError("Failed to fetch");
   };
