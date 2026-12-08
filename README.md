@@ -40,6 +40,8 @@ npm run lint
 
 ## Checked
 
-8 Node tests cover the request, the error cases, the processing and the unit maths. The production build was then driven in headless Chrome against the live service: the default place, a second search, the unit toggle, and a place that does not exist.
+9 Node tests cover the request, the error cases, the processing and the unit maths. The production build was then driven in headless Chrome against the live service: the default place, a second search, the unit toggle, and a place that does not exist.
+
+Changed on review, 8 December 2026: a failed search now takes the last place's weather off the page, where before it stayed up under the error. And the wind is written in mph when Fahrenheit is chosen. Both were tried in Chrome against the live service.
 
 Not checked: the 429 "daily limit" message against the real service. It is only tested with a fake response.

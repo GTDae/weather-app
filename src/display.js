@@ -1,5 +1,5 @@
 // Everything that touches the page.
-import { formatDay, formatTemp } from "./units.js";
+import { formatDay, formatTemp, formatWind } from "./units.js";
 
 const status = document.querySelector("#status");
 const result = document.querySelector("#result");
@@ -48,6 +48,12 @@ export function showError(message) {
   result.removeAttribute("aria-busy");
 }
 
+// Takes the last place's weather off the page. Used when a search fails:
+// left up under the error, the old place reads as the answer to the new search.
+export function clearWeather() {
+  result.hidden = true;
+}
+
 // Draws everything from the processed weather object. Called again, with the
 // same object, when the unit is switched. No new request is needed for that.
 export function showWeather(weather, unit) {
@@ -61,7 +67,7 @@ export function showWeather(weather, unit) {
   document.querySelector("#now-temp").textContent = formatTemp(current.tempC, unit);
   document.querySelector("#now-conditions").textContent = current.conditions;
   document.querySelector("#now-details").textContent =
-    `Feels like ${formatTemp(current.feelsLikeC, unit)}. Humidity ${current.humidity}%. Wind ${current.windKph} km/h.`;
+    `Feels like ${formatTemp(current.feelsLikeC, unit)}. Humidity ${current.humidity}%. Wind ${formatWind(current.windKph, unit)}.`;
 
   const nowIcon = document.querySelector("#now-icon");
   nowIcon.alt = current.conditions;

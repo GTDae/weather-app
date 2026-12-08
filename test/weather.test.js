@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildUrl, fetchWeather } from "../src/api.js";
 import { processWeather } from "../src/process.js";
-import { formatDay, formatTemp, toFahrenheit } from "../src/units.js";
+import { formatDay, formatTemp, formatWind, toFahrenheit } from "../src/units.js";
 
 // A real answer from the service for Cape Town, saved on 4 December 2026 and trimmed.
 const fixture = JSON.parse(readFileSync(new URL("./cape-town.fixture.json", import.meta.url)));
@@ -105,4 +105,10 @@ test("temperatures convert and format", () => {
 test("dates are written as a short day", () => {
   assert.equal(formatDay("2026-12-04"), "Fri 4 Dec");
   assert.equal(formatDay("2027-01-01"), "Fri 1 Jan");
+});
+
+test("wind is written in km/h beside Celsius and mph beside Fahrenheit", () => {
+  assert.equal(formatWind(17.3, "C"), "17 km/h");
+  assert.equal(formatWind(100, "F"), "62 mph");
+  assert.equal(formatWind(0, "F"), "0 mph");
 });

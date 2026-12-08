@@ -1,7 +1,7 @@
 import "./styles.css";
 import { fetchWeather } from "./api.js";
 import { processWeather } from "./process.js";
-import { showError, showLoading, showUnit, showWeather } from "./display.js";
+import { clearWeather, showError, showLoading, showUnit, showWeather } from "./display.js";
 
 const form = document.querySelector("#search");
 const UNIT_KEY = "weather.unit";
@@ -32,6 +32,8 @@ async function search(place) {
     showWeather(weather, unit);
   } catch (error) {
     if (thisRequest !== latestRequest) return;
+    weather = null; // so switching units cannot bring the old place back
+    clearWeather();
     showError(error.message);
   }
 }
